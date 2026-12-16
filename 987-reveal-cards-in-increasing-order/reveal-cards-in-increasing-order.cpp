@@ -2,21 +2,21 @@ class Solution {
 public:
     vector<int> deckRevealedIncreasing(vector<int>& deck) {
         int n=deck.size();
-        vector<int> res(n,0);
-        bool skip=false;
-        int i=0;
-        int j=0;
+        queue<int> q;
+        vector<int> res(n);
+        for(int i=0;i<n;i++){
+            q.push(i);
+        }
         sort(deck.begin(),deck.end());
-        while(i<n){
-            if(res[j]==0){
-                if(skip==false){
-                    res[j]=deck[i];
-                    i++;
-                }
-                skip=!skip;
+        for(int i=0;i<n;i++){
+            int idx=q.front();
+            q.pop();
+            res[idx]=deck[i];
+            if(!q.empty()){
+                q.push(q.front());
+                q.pop();
             }
-            j=(j+1)%n;
-        }   
+        }
         return res;
     }
 };
