@@ -7,7 +7,5 @@ public:
         return pair1[0];
         else
         return pair1[1];
-
-        
     }
 };
